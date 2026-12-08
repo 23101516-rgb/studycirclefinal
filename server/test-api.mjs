@@ -332,6 +332,105 @@ ok(
     cg2.d.groups.find((g) => g.id === cg2.d.id).goal === 'Finish my thesis',
   'group for custom course + custom goal',
 )
+const adm = (
+  await call('POST', '/auth/login', { body: { email: 'admin@studycircle.app', password: 'admin1234' } })
+).d
+ok(adm.token && adm.user.isAdmin === true, 'admin can log in and is flagged isAdmin')
+ok(demo.user.isAdmin === false, 'normal users are not admins')
+ok((await call('GET', '/admin/stats', { token: A })).s === 403, 'non-admin blocked from admin API')
+ok((await call('GET', '/admin/stats')).s === 401, 'logged-out blocked from admin API')
+const AD = adm.token
+const st = (await call('GET', '/admin/stats', { token: AD })).d
+ok(st.users >= 9 && st.groups >= 9 && st.signups.length === 14 && st.banned === 0, 'admin stats load')
+const victim = (
+  await call('POST', '/auth/signup', {
+    body: {
+      name: 'Vic Tim',
+      email: 'vic@school.edu',
+      password: 'secret12',
+      school: 'University of San Carlos',
+    },
+  })
+).d
+const ul = (await call('GET', '/admin/users?q=vic', { token: AD })).d
+const vu = ul.find((u) => u.email === 'vic@school.edu')
+ok(ul.length === 1 && vu && vu.lastLogin && !vu.banned, 'admin sees newly created account with search')
+ok(
+  (await call('POST', `/admin/users/${vu.id}/ban`, { token: A, body: {} })).s === 403,
+  'non-admin cannot ban',
+)
+ok(
+  (await call('POST', `/admin/users/${vu.id}/ban`, { token: AD, body: { reason: 'Spam' } })).s === 200,
+  'admin bans a user',
+)
+const blocked = await call('POST', '/auth/login', { body: { email: 'vic@school.edu', password: 'secret12' } })
+ok(
+  blocked.s === 403 && /suspended/i.test(blocked.d.error) && /Spam/.test(blocked.d.error),
+  'banned user cannot log in and sees the reason',
+)
+ok((await call('GET', '/bootstrap', { token: victim.token })).s === 401, 'banned user token stops working')
+ok((await call('GET', '/admin/users?status=banned', { token: AD })).d.length === 1, 'banned filter works')
+ok((await call('POST', `/admin/users/${vu.id}/unban`, { token: AD })).s === 200, 'admin unbans')
+ok(
+  (await call('POST', '/auth/login', { body: { email: 'vic@school.edu', password: 'secret12' } })).s === 200,
+  'unbanned user can log in again',
+)
+const rp = await call('POST', `/admin/users/${vu.id}/reset-password`, { token: AD })
+ok(
+  rp.s === 200 &&
+    rp.d.password.length >= 6 &&
+    (await call('POST', '/auth/login', { body: { email: 'vic@school.edu', password: rp.d.password } })).s ===
+      200,
+  'admin can reset a password',
+)
+const me = ul[0]
+const adminRow = (await call('GET', '/admin/users?status=admin', { token: AD })).d[0]
+ok(
+  (await call('POST', `/admin/users/${adminRow.id}/ban`, { token: AD, body: {} })).s === 400,
+  'admin cannot ban themselves',
+)
+ok(
+  (await call('POST', `/admin/users/${vu.id}/admin`, { token: AD, body: { admin: true } })).s === 200 &&
+    (
+      await call('GET', '/admin/stats', {
+        token: (
+          await call('POST', '/auth/login', { body: { email: 'vic@school.edu', password: rp.d.password } })
+        ).d.token,
+      })
+    ).s === 200,
+  'admin can promote a user to admin',
+)
+ok(
+  (await call('POST', `/admin/users/${vu.id}/ban`, { token: AD, body: {} })).s === 400,
+  'cannot ban another admin before demoting',
+)
+await call('POST', `/admin/users/${vu.id}/admin`, { token: AD, body: { admin: false } })
+const ag = (await call('GET', '/admin/groups', { token: AD })).d
+ok(ag.length >= 9 && ag[0].members !== void 0, 'admin lists all groups')
+const agd = (await call('GET', `/admin/groups/${g1.id}`, { token: AD })).d
+ok(agd.members.length >= 1 && agd.messages.length >= 1, 'admin can view a group with members and chat')
+ok(
+  (await call('DELETE', `/admin/messages/${agd.messages[0].id}`, { token: AD })).s === 204,
+  'admin deletes a message',
+)
+ok(
+  (await call('DELETE', `/admin/groups/${ag[0].id}`, { token: AD })).s === 204 &&
+    (await call('GET', '/admin/groups', { token: AD })).d.length === ag.length - 1,
+  'admin deletes a group',
+)
+ok(
+  (await call('DELETE', `/admin/users/${vu.id}`, { token: AD })).s === 204 &&
+    (await call('POST', '/auth/login', { body: { email: 'vic@school.edu', password: rp.d.password } })).s ===
+      401,
+  'admin deletes an account',
+)
+const lg = (await call('GET', '/admin/log', { token: AD })).d
+ok(
+  lg.length >= 8 &&
+    lg.some((l) => l.action === 'Banned user') &&
+    lg.every((l) => l.admin === 'Administrator'),
+  'admin actions are logged',
+)
 console.log(`
 ${pass} passed, ${fail} failed`)
 exit(fail ? 1 : 0)

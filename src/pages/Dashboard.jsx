@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { CalendarDays, Sparkles, Users, FileText, ArrowRight } from 'lucide-react'
 import { useStore } from '../store'
 import { isMember, suggestions } from '../lib/match'
@@ -6,6 +6,7 @@ import { AvatarStack, Tag, Empty, fmtDate, fmtTime, todayStr } from '../componen
 export default function Dashboard() {
   const { state, dispatch } = useStore()
   const { user, groups, sessions, files } = state
+  if (user.isAdmin) return <Navigate to="/app/admin" replace />
   const mine = groups.filter((g) => isMember(g))
   const ids = new Set(mine.map((g) => g.id))
   const today = todayStr()

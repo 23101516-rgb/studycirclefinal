@@ -7,7 +7,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { db, now, j, jo, DATA_DIR, UPLOAD_DIR } from './db.js'
-import { seedIfEmpty, DEMO } from './seed.js'
+import { seedIfEmpty, ensureAdmin, DEMO, ADMIN } from './seed.js'
+import { createAdminRouter } from './admin.js'
 import { matchScore, normCourse, validCourse } from '../src/lib/match.js'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT) || 4e3
@@ -34,6 +35,7 @@ const YEARS = ['1st year', '2nd year', '3rd year', '4th year', 'Graduate', 'Othe
 const SLOT = /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)-(Mor|Aft|Eve)$/
 const MAX_COURSES = 12
 seedIfEmpty()
+ensureAdmin()
 class HttpError extends Error {
   constructor(status, message) {
     super(message)
@@ -70,20 +72,24 @@ const publicUser = (u) => ({
   courses: j(u.courses),
   courseNames: jo(u.course_names),
   availability: j(u.availability),
+  isAdmin: !!u.is_admin,
 })
 const sign = (u) => jwt.sign({ sub: u.id }, SECRET, { expiresIn: '14d' })
 function auth(req, _res, next) {
   const h = req.headers.authorization || ''
+  let user
   try {
     const { sub } = jwt.verify(h.startsWith('Bearer ') ? h.slice(7) : '', SECRET)
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(sub)
+    user = db.prepare('SELECT * FROM users WHERE id = ?').get(sub)
     if (!user) throw new Error('gone')
-    req.user = user
-    next()
   } catch {
-    next(new HttpError(401, 'Please log in.'))
+    return next(new HttpError(401, 'Please log in.'))
   }
+  if (user.banned) return next(new HttpError(401, banMessage(user)))
+  req.user = user
+  next()
 }
+const banMessage = (u) => `Your account has been suspended.${u.ban_reason ? ` Reason: ${u.ban_reason}` : ''}`
 const getGroup = (id) => db.prepare('SELECT * FROM groups WHERE id = ?').get(id)
 const isMember = (gid, uid) =>
   !!db.prepare('SELECT 1 FROM members WHERE group_id=? AND user_id=?').get(gid, uid)
@@ -247,6 +253,7 @@ api.post(
     const id = db
       .prepare('INSERT INTO users (name,email,password_hash,school,created_at) VALUES (?,?,?,?,?)')
       .run(name, email, bcrypt.hashSync(password, 10), school, now()).lastInsertRowid
+    db.prepare('UPDATE users SET last_login_at=? WHERE id=?').run(now(), id)
     const user = db.prepare('SELECT * FROM users WHERE id=?').get(id)
     res.status(201).json({ token: sign(user), user: publicUser(user) })
   }),
@@ -259,6 +266,8 @@ const login = (email, password) => {
   )
   if (!u || !bcrypt.compareSync(String(password || ''), u.password_hash))
     throw new HttpError(401, 'No account matches that email and password.')
+  if (u.banned) throw new HttpError(403, banMessage(u))
+  db.prepare('UPDATE users SET last_login_at=? WHERE id=?').run(now(), u.id)
   return u
 }
 api.post(
@@ -284,6 +293,7 @@ api.get(
   '/bootstrap',
   wrap((req, res) => res.json(bootstrap(req.user))),
 )
+api.use('/admin', createAdminRouter({ HttpError, wrap }))
 api.patch(
   '/me',
   wrap((req, res) => {
@@ -626,5 +636,7 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: status === 500 ? 'Something went wrong on the server.' : err.message })
 })
 app.listen(PORT, () =>
-  console.log(`StudyCircle API on http://localhost:${PORT}  (demo login: ${DEMO.email} / ${DEMO.password})`),
+  console.log(
+    `StudyCircle API on http://localhost:${PORT}  (demo login: ${DEMO.email} / ${DEMO.password}; admin: ${ADMIN.email})`,
+  ),
 )

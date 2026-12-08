@@ -68,3 +68,14 @@ src/lib/match.js  Matching score (used by both the app and the server)
 ## Ideas for next steps
 Real-time chat with WebSockets, school-email verification, password reset, and deploying
 (set `JWT_SECRET` and `PORT`; keep `server/data` on a persistent disk).
+
+## Admin login
+
+An administrator account is created automatically the first time the server starts.
+
+- Email: `admin@studycircle.app`
+- Password: `admin1234`
+
+Admins land on the **Admin panel**: overview stats, every account (search, ban with a reason, unban, reset password, make or remove admin, delete), every study group (review members and chat, delete messages or the group), and an activity log of admin actions.
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables on your host (for example in Render) to use your own admin login. On a public demo site, change the password, because the defaults are in the README.

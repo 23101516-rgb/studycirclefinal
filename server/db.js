@@ -92,6 +92,30 @@ if (
 ) {
   db.exec('ALTER TABLE messages ADD COLUMN reply_to INTEGER')
 }
+const userCols = db
+  .prepare('PRAGMA table_info(users)')
+  .all()
+  .map((c) => c.name)
+for (const [col, def] of [
+  ['is_admin', 'INTEGER NOT NULL DEFAULT 0'],
+  ['banned', 'INTEGER NOT NULL DEFAULT 0'],
+  ['ban_reason', "TEXT NOT NULL DEFAULT ''"],
+  ['banned_at', 'TEXT'],
+  ['last_login_at', 'TEXT'],
+]) {
+  if (!userCols.includes(col)) db.exec(`ALTER TABLE users ADD COLUMN ${col} ${def}`)
+}
+db.exec(`
+CREATE TABLE IF NOT EXISTS admin_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  admin_id INTEGER,
+  admin_name TEXT NOT NULL,
+  action TEXT NOT NULL,
+  target TEXT NOT NULL DEFAULT '',
+  detail TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
+`)
 export const now = () => new Date().toISOString()
 export const j = (v) => {
   try {

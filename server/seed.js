@@ -8,8 +8,26 @@ const iso = (off) => {
 }
 const ago = (m) => new Date(Date.now() - m * 6e4).toISOString()
 export const DEMO = { email: 'alex@school.edu', password: 'demo1234' }
+export const ADMIN = {
+  email: (process.env.ADMIN_EMAIL || 'admin@studycircle.app').trim().toLowerCase(),
+  password: process.env.ADMIN_PASSWORD || 'admin1234',
+}
+export function ensureAdmin() {
+  const hash = bcrypt.hashSync(ADMIN.password, 10)
+  const existing = db.prepare('SELECT id FROM users WHERE email=?').get(ADMIN.email)
+  if (existing) {
+    db.prepare('UPDATE users SET is_admin=1, banned=0 WHERE id=?').run(existing.id)
+    if (process.env.ADMIN_PASSWORD)
+      db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(hash, existing.id)
+    return
+  }
+  if (!process.env.ADMIN_EMAIL && db.prepare('SELECT 1 FROM users WHERE is_admin=1').get()) return
+  db.prepare(
+    `INSERT INTO users (name,email,password_hash,school,year,goal,courses,availability,created_at,is_admin) VALUES (?,?,?,?,?,?,?,?,?,1)`,
+  ).run('Administrator', ADMIN.email, hash, '', 'Other', 'Moderate StudyCircle', '[]', '[]', now())
+}
 export function seedIfEmpty() {
-  if (db.prepare('SELECT COUNT(*) c FROM users').get().c > 0) return false
+  if (db.prepare('SELECT COUNT(*) c FROM users WHERE is_admin=0').get().c > 0) return false
   const hash = bcrypt.hashSync('password123', 10)
   const demoHash = bcrypt.hashSync(DEMO.password, 10)
   const addUser = db.prepare(

@@ -1576,3 +1576,165 @@ legend {
 .msg.mine .quote b {
   color: #fff;
 }
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 18px;
+}
+.admin-tabs .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-stat {
+  padding: 16px;
+  display: grid;
+  gap: 2px;
+}
+.admin-stat b {
+  font-size: 1.8rem;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.admin-stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.admin-chart {
+  padding: 18px;
+}
+.admin-chart h3 {
+  margin: 0 0 12px;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 170px;
+}
+.bar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.bar {
+  width: 100%;
+  background: var(--violet);
+  border-radius: 5px 5px 0 0;
+  min-height: 2px;
+}
+.bar-n {
+  font-size: 0.72rem;
+  color: var(--ink);
+  min-height: 1em;
+}
+.bar-d {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.admin-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.admin-tools input {
+  flex: 1;
+  min-width: 200px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.admin-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.admin-table td small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.row-banned {
+  background: var(--rose-50);
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 200px;
+}
+.row-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.detail-row td {
+  background: #faf9ff;
+}
+.admin-detail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+.admin-detail h4 {
+  margin: 0 0 8px;
+}
+.admin-detail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.admin-chat li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+.admin-chat small {
+  margin: 0 8px;
+  display: inline;
+}
+@media (max-width: 720px) {
+  .admin-detail {
+    grid-template-columns: 1fr;
+  }
+}
+.admin-tools select {
+  width: auto;
+  min-width: 170px;
+}
+.admin-tools input {
+  width: auto;
+}
+.admin-table td:last-child .row-actions {
+  min-width: 260px;
+}

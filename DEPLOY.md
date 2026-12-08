@@ -38,3 +38,7 @@ Paste both links into the submission box:
 ## Other hosts
 Anything that runs Node 20+ works: build with `npm install && npm run build`, start with `npm run start:server`,
 and set `TRUST_PROXY=1`, `JWT_SECRET`, and (if the host gives you a persistent disk) `DATA_DIR`.
+
+## Admin account
+
+On Render, add two environment variables so the admin login is yours and not the public default: `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Redeploy and log in with them. Without them the default `admin@studycircle.app` / `admin1234` is used. Note the free plan resets the database when it sleeps and restarts, so bans and accounts return to the seed data.

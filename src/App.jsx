@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import FindGroups from './pages/FindGroups'
 import Group from './pages/Group'
 import Profile from './pages/Profile'
+import Admin from './pages/Admin'
 function Protected({ children }) {
   const { state, ready } = useStore()
   if (!ready)
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="find" element={<FindGroups />} />
           <Route path="groups/:id" element={<Group />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="admin" element={<Admin />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
