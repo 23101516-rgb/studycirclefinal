@@ -76,17 +76,19 @@ export default function AppShell() {
             )
           })()}
           <ThemeToggle />
-          <button
-            className="icon-btn"
-            aria-label="Log out"
-            title="Log out"
-            onClick={() => {
-              dispatch({ type: 'logout' })
-              nav('/')
-            }}
-          >
-            <LogOut size={17} />
-          </button>
+          {state.user.isAdmin && (
+            <button
+              className="icon-btn"
+              aria-label="Log out"
+              title="Log out"
+              onClick={() => {
+                dispatch({ type: 'logout' })
+                nav('/')
+              }}
+            >
+              <LogOut size={17} />
+            </button>
+          )}
         </div>
       </aside>
       <main className="main">
