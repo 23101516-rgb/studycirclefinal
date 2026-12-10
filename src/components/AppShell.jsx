@@ -50,11 +50,31 @@ export default function AppShell() {
           </div>
         )}
         <div className="side-user">
-          <Avatar name={state.user.name} size={34} />
-          <div>
-            <strong>{state.user.name}</strong>
-            <small>{state.user.isAdmin ? 'Administrator' : state.user.school || 'Add your school'}</small>
-          </div>
+          {(() => {
+            const who = (
+              <>
+                <Avatar name={state.user.name} src={state.user.avatar} size={34} />
+                <div>
+                  <strong>{state.user.name}</strong>
+                  <small>
+                    {state.user.isAdmin ? 'Administrator' : state.user.school || 'Add your school'}
+                  </small>
+                </div>
+              </>
+            )
+            return state.user.isAdmin ? (
+              <div className="side-me">{who}</div>
+            ) : (
+              <NavLink
+                to="/app/profile"
+                className="side-me"
+                title="Open my profile"
+                aria-label="Open my profile"
+              >
+                {who}
+              </NavLink>
+            )
+          })()}
           <button
             className="icon-btn"
             aria-label="Log out"

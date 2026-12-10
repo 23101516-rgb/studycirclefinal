@@ -12,7 +12,7 @@ export function Logo({ to = '/', light }) {
   )
 }
 const HUES = [252, 12, 160, 36, 200, 330, 100, 280]
-export function Avatar({ name = '?', size = 32 }) {
+export function Avatar({ name = '?', size = 32, src = '' }) {
   const h = HUES[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % HUES.length]
   const initials = name
     .split(' ')
@@ -20,6 +20,18 @@ export function Avatar({ name = '?', size = 32 }) {
     .slice(0, 2)
     .join('')
     .toUpperCase()
+  if (src)
+    return (
+      <img
+        className="avatar avatar-img"
+        src={src}
+        alt={name}
+        title={name}
+        width={size}
+        height={size}
+        style={{ width: size, height: size }}
+      />
+    )
   return (
     <span
       className="avatar"
@@ -41,7 +53,7 @@ export function AvatarStack({ people, max = 4, size = 28 }) {
   return (
     <span className="avatar-stack">
       {shown.map((p) => (
-        <Avatar key={p.id} name={p.name} size={size} />
+        <Avatar key={p.id} name={p.name} src={p.avatar} size={size} />
       ))}
       {people.length > max && (
         <span className="avatar more" style={{ width: size, height: size }}>

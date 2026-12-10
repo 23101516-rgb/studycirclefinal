@@ -150,7 +150,7 @@ export default function Group() {
               <ul className="members">
                 {g.members.map((m) => (
                   <li key={m.id}>
-                    <Avatar name={m.name} size={28} /> {m.name}
+                    <Avatar name={m.name} src={m.avatar} size={28} /> {m.name}
                     {m.id === 'me' && <Tag tone="gray">You</Tag>}
                   </li>
                 ))}
@@ -218,7 +218,7 @@ function Chat({ g, who }) {
           const mine = m.by === 'me'
           return (
             <div key={m.id} id={`msg-${m.id}`} className={`msg ${mine ? 'mine' : ''}`}>
-              {!mine && <Avatar name={p.name} size={30} />}
+              {!mine && <Avatar name={p.name} src={who(m.by).avatar} size={30} />}
               <div className="bubble">
                 {!mine && <b>{p.name.split(' ')[0]}</b>}
                 {m.replyTo &&

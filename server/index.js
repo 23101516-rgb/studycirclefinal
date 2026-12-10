@@ -73,6 +73,7 @@ const publicUser = (u) => ({
   courseNames: jo(u.course_names),
   availability: j(u.availability),
   isAdmin: !!u.is_admin,
+  avatar: u.avatar || '',
 })
 const sign = (u) => jwt.sign({ sub: u.id }, SECRET, { expiresIn: '14d' })
 function auth(req, _res, next) {
@@ -108,11 +109,11 @@ function serializeGroups(rows, viewer) {
   if (ids.length) {
     const q = db
       .prepare(
-        `SELECT m.group_id, u.id, u.name FROM members m JOIN users u ON u.id = m.user_id
+        `SELECT m.group_id, u.id, u.name, u.avatar FROM members m JOIN users u ON u.id = m.user_id
       WHERE m.group_id IN (${ids.map(() => '?').join(',')}) ORDER BY m.joined_at, u.id`,
       )
       .all(...ids)
-    q.forEach((r) => byGroup.get(r.group_id).push({ id: U(r.id), name: r.name }))
+    q.forEach((r) => byGroup.get(r.group_id).push({ id: U(r.id), name: r.name, avatar: r.avatar || '' }))
   }
   return rows.map((g) => ({
     id: String(g.id),
@@ -329,8 +330,21 @@ api.patch(
     }
     courseNames = Object.fromEntries(courses.filter((c) => courseNames[c]).map((c) => [c, courseNames[c]]))
     const availability = b.availability !== void 0 ? slots(b.availability) : j(u.availability)
+    let avatar = u.avatar || ''
+    if (b.avatar !== void 0) {
+      if (
+        b.avatar !== '' &&
+        !(
+          typeof b.avatar === 'string' &&
+          b.avatar.length <= 6e4 &&
+          /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.avatar)
+        )
+      )
+        throw bad('Choose a JPG, PNG or WebP picture.')
+      avatar = b.avatar
+    }
     db.prepare(
-      'UPDATE users SET name=?,school=?,year=?,goal=?,courses=?,course_names=?,availability=? WHERE id=?',
+      'UPDATE users SET name=?,school=?,year=?,goal=?,courses=?,course_names=?,availability=?,avatar=? WHERE id=?',
     ).run(
       name,
       school,
@@ -339,6 +353,7 @@ api.patch(
       JSON.stringify(courses),
       JSON.stringify(courseNames),
       JSON.stringify(availability),
+      avatar,
       u.id,
     )
     res.json(bootstrap(db.prepare('SELECT * FROM users WHERE id=?').get(u.id)))

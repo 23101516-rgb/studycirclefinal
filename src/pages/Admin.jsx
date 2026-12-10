@@ -13,7 +13,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { api, useStore } from '../store'
-import { Tag, Empty } from '../components/ui'
+import { Avatar, Tag, Empty } from '../components/ui'
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
   { id: 'users', label: 'Users', icon: Users },
@@ -202,7 +202,10 @@ function UsersTab({ say }) {
               {data.map((u) => (
                 <tr key={u.id} className={u.banned ? 'row-banned' : ''}>
                   <td>
-                    <b>{u.name}</b>
+                    <span className="who">
+                      <Avatar name={u.name} src={u.avatar} size={28} />
+                      <b>{u.name}</b>
+                    </span>
                   </td>
                   <td>{u.email}</td>
                   <td>{u.school || '\u2014'}</td>

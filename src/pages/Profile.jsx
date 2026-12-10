@@ -1,17 +1,34 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Check, Pencil, Plus, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Camera, Check, LogOut, Pencil, Plus, X } from 'lucide-react'
 import { useStore } from '../store'
 import { COURSES, GOALS, SCHOOLS } from '../data/seed'
 import { AvailabilityGrid, Avatar } from '../components/ui'
 import { normCourse, validCourse } from '../lib/match'
+import { pictureToDataUrl } from '../lib/image'
 const YEARS = ['1st year', '2nd year', '3rd year', '4th year', 'Graduate', 'Other', 'Prefer not to say']
 const MAX_COURSES = 12
 export default function Profile() {
   const { state, dispatch } = useStore()
   const [params] = useSearchParams()
+  const nav = useNavigate()
   const [f, setF] = useState({ ...state.user })
   const [saved, setSaved] = useState(false)
+  const [picErr, setPicErr] = useState('')
+  const fileRef = useRef(null)
+  const pickPicture = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const avatar = await pictureToDataUrl(file)
+      setPicErr('')
+      setSaved(false)
+      setF((cur) => ({ ...cur, avatar }))
+    } catch (err) {
+      setPicErr(err.message)
+    }
+  }
   const set = (k) => (e) => {
     setSaved(false)
     setF({ ...f, [k]: e.target.value })
@@ -66,7 +83,7 @@ export default function Profile() {
   const goalIsPreset = GOALS.some((g) => g.toLowerCase() === (f.goal || '').trim().toLowerCase())
   const submit = async (e) => {
     e.preventDefault()
-    const { name, school, year, goal, courses, courseNames, availability } = f
+    const { name, school, year, goal, courses, courseNames, availability, avatar } = f
     if (
       await dispatch({
         type: 'profile',
@@ -78,6 +95,7 @@ export default function Profile() {
           courses,
           courseNames,
           availability,
+          avatar: avatar || '',
         },
       })
     )
@@ -94,7 +112,33 @@ export default function Profile() {
       </header>
       <form className="panel stack-lg" onSubmit={submit}>
         <div className="row gap id-row">
-          <Avatar name={f.name || '?'} size={56} />
+          <div className="pic-edit">
+            <Avatar name={f.name || '?'} src={f.avatar} size={84} />
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              onChange={pickPicture}
+              aria-label="Upload profile picture"
+            />
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => fileRef.current?.click()}>
+              <Camera size={14} /> {f.avatar ? 'Change photo' : 'Add photo'}
+            </button>
+            {f.avatar && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  setSaved(false)
+                  setF({ ...f, avatar: '' })
+                }}
+              >
+                Remove
+              </button>
+            )}
+            {picErr && <small className="error">{picErr}</small>}
+          </div>
           <div className="form-grid grow">
             <label>
               Full name
@@ -301,6 +345,18 @@ export default function Profile() {
               <Check size={14} /> Saved. Head to “Find groups” to see your matches.
             </span>
           )}
+        </div>
+        <div className="logout-row">
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => {
+              dispatch({ type: 'logout' })
+              nav('/')
+            }}
+          >
+            <LogOut size={16} /> Log out
+          </button>
         </div>
       </form>
     </div>

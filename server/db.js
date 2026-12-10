@@ -102,6 +102,7 @@ for (const [col, def] of [
   ['ban_reason', "TEXT NOT NULL DEFAULT ''"],
   ['banned_at', 'TEXT'],
   ['last_login_at', 'TEXT'],
+  ['avatar', "TEXT NOT NULL DEFAULT ''"],
 ]) {
   if (!userCols.includes(col)) db.exec(`ALTER TABLE users ADD COLUMN ${col} ${def}`)
 }

@@ -103,6 +103,34 @@ let pr = await call('PATCH', '/me', {
   body: { courses: ['CIS 2102'], availability: ['Tue-Eve', 'Thu-Eve'], goal: 'Ace the exams' },
 })
 ok(pr.s === 200 && pr.d.user.courses[0] === 'CIS 2102', 'profile saved')
+const PIC =
+  'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA='
+pr = await call('PATCH', '/me', { token: Bt, body: { avatar: PIC } })
+ok(pr.s === 200 && pr.d.user.avatar === PIC, 'profile picture saved')
+ok(
+  (await call('PATCH', '/me', { token: Bt, body: { avatar: 'data:text/html;base64,PHNjcmlwdD4=' } })).s ===
+    400,
+  'non-image picture rejected',
+)
+ok(
+  (await call('PATCH', '/me', { token: Bt, body: { avatar: 'javascript:alert(1)' } })).s === 400,
+  'script URL picture rejected',
+)
+ok(
+  (await call('PATCH', '/me', { token: Bt, body: { avatar: 'data:image/jpeg;base64,' + 'A'.repeat(61e3) } }))
+    .s === 400,
+  'oversized picture rejected',
+)
+await call('PATCH', '/me', { token: A, body: { avatar: PIC } })
+ok(
+  (await call('GET', '/bootstrap', { token: A })).d.groups.some((g) =>
+    g.members.some((m) => m.id === 'me' && m.avatar === PIC),
+  ),
+  'picture shows on group members',
+)
+await call('PATCH', '/me', { token: A, body: { avatar: '' } })
+pr = await call('PATCH', '/me', { token: Bt, body: { avatar: '' } })
+ok(pr.s === 200 && pr.d.user.avatar === '', 'profile picture removed')
 ok(
   (await call('PATCH', '/me', { token: Bt, body: { courses: ['<script>'] } })).s === 400,
   'invalid course rejected',

@@ -69,7 +69,7 @@ export function createAdminRouter({ HttpError, wrap }) {
       const status = String(req.query.status || 'all')
       let rows = db
         .prepare(
-          `SELECT u.id,u.name,u.email,u.school,u.year,u.created_at,u.last_login_at,u.banned,u.ban_reason,u.banned_at,u.is_admin,
+          `SELECT u.id,u.name,u.avatar,u.email,u.school,u.year,u.created_at,u.last_login_at,u.banned,u.ban_reason,u.banned_at,u.is_admin,
       (SELECT COUNT(*) FROM members m WHERE m.user_id=u.id) AS groups,
       (SELECT COUNT(*) FROM messages x WHERE x.user_id=u.id) AS messages
       FROM users u ORDER BY u.id DESC`,
@@ -89,6 +89,7 @@ export function createAdminRouter({ HttpError, wrap }) {
           email: u.email,
           school: u.school,
           year: u.year,
+          avatar: u.avatar || '',
           createdAt: u.created_at,
           lastLogin: u.last_login_at,
           banned: !!u.banned,
