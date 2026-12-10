@@ -1862,3 +1862,55 @@ a.side-me.active {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+@media (max-width: 760px) {
+  .side {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .side-nav {
+    order: 3;
+    width: 100%;
+    gap: 4px;
+  }
+  .side-nav .side-link {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .side-user {
+    order: 2;
+  }
+  .side-me {
+    padding: 0;
+    margin: 0;
+  }
+  .tabs {
+    overflow-x: auto;
+  }
+  .tabs button,
+  .tabs .tab {
+    white-space: nowrap;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .pic-edit {
+    width: 100%;
+    justify-items: start;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+  }
+  .pic-edit .error {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+@media (max-width: 400px) {
+  .side-nav .side-link {
+    font-size: 0.8rem;
+    gap: 4px;
+    padding: 8px 4px;
+  }
+}
