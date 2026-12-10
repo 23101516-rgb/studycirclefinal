@@ -13,7 +13,7 @@ import {
   CalendarCheck,
   Users,
 } from 'lucide-react'
-import { Logo, Avatar } from '../components/ui'
+import { Logo, Avatar, ThemeToggle } from '../components/ui'
 import { useStore } from '../store'
 const problems = [
   {
@@ -115,6 +115,7 @@ export default function Landing() {
             <a href="#faq">FAQ</a>
           </nav>
           <div className="pnav-cta">
+            <ThemeToggle />
             {state.user ? (
               <Link to="/app" className="btn btn-primary btn-sm">
                 Open app

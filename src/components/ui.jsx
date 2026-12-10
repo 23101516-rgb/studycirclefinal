@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { Moon, Sun } from 'lucide-react'
+import { useTheme } from '../theme'
 import { DAYS, BLOCKS } from '../data/seed'
 export function Logo({ to = '/', light }) {
   return (
@@ -146,4 +148,19 @@ export function Linkify({ text }) {
 export const todayStr = () => {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+export function ThemeToggle() {
+  const [theme, toggle] = useTheme()
+  const dark = theme === 'dark'
+  return (
+    <button
+      type="button"
+      className="icon-btn"
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={dark ? 'Light mode' : 'Dark mode'}
+    >
+      {dark ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
+  )
 }

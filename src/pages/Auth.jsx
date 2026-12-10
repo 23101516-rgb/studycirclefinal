@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Logo } from '../components/ui'
+import { Logo, ThemeToggle } from '../components/ui'
 import { useStore } from '../store'
 import { SCHOOLS } from '../data/seed'
 export default function Auth({ mode }) {
@@ -40,6 +40,9 @@ export default function Auth({ mode }) {
   }
   return (
     <div className="auth">
+      <div className="auth-theme">
+        <ThemeToggle />
+      </div>
       <div className="auth-art">
         <Logo light />
         <h2>

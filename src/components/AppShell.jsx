@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Search, UserRound, LogOut, Users, ShieldCheck } from 'lucide-react'
 import { useStore } from '../store'
-import { Logo, Avatar } from './ui'
+import { Logo, Avatar, ThemeToggle } from './ui'
 import { isMember } from '../lib/match'
 export default function AppShell() {
   const { state, dispatch } = useStore()
@@ -75,6 +75,7 @@ export default function AppShell() {
               </NavLink>
             )
           })()}
+          <ThemeToggle />
           <button
             className="icon-btn"
             aria-label="Log out"

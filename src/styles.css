@@ -5,6 +5,7 @@
   --violet-100: #e4defb;
   --navy: #1d2150;
   --ink: #1b1d2e;
+  --ink-2: #4b4f66;
   --muted: #667085;
   --line: #e6e3ee;
   --bg: #faf8f3;
@@ -92,7 +93,7 @@ pre {
   font: inherit;
   white-space: pre-wrap;
   margin: 0.4rem 0 0;
-  color: #3a3d52;
+  color: var(--ink-2);
   font-size: 0.9rem;
 }
 .wrap {
@@ -195,7 +196,7 @@ pre {
   background: var(--amber-d);
 }
 .btn-outline {
-  background: #fff;
+  background: var(--card);
   border-color: var(--line);
   color: var(--ink);
 }
@@ -260,7 +261,7 @@ pre {
 .logo-mark i {
   position: absolute;
   inset: 7px;
-  border: 3px solid #fff;
+  border: 3px solid var(--card);
   border-radius: 50%;
 }
 .logo-mark b {
@@ -278,7 +279,7 @@ pre {
   border-radius: 50%;
   font-weight: 700;
   flex: none;
-  border: 2px solid #fff;
+  border: 2px solid var(--card);
 }
 .avatar.more {
   background: var(--violet-50);
@@ -352,7 +353,7 @@ pre {
 }
 .lead {
   font-size: 1.1rem;
-  color: #4b4f66;
+  color: var(--ink-2);
 }
 .narrow {
   max-width: 640px;
@@ -400,13 +401,13 @@ label,
   gap: 6px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #3a3d52;
+  color: var(--ink-2);
 }
 input,
 select,
 textarea {
   width: 100%;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
@@ -460,7 +461,7 @@ legend {
 }
 .chip {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   border-radius: 99px;
   padding: 7px 14px;
   font-size: 0.85rem;
@@ -501,7 +502,7 @@ legend {
 .avail-c {
   height: 30px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   border-radius: 7px;
   padding: 0;
 }
@@ -549,7 +550,7 @@ legend {
   gap: 28px;
 }
 .pnav-links a {
-  color: #4b4f66;
+  color: var(--ink-2);
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -591,7 +592,7 @@ legend {
 }
 .float-card {
   position: absolute;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: var(--shadow);
@@ -686,7 +687,7 @@ legend {
   grid-column: 4 / span 2;
 }
 .card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 24px;
@@ -696,7 +697,7 @@ legend {
   align-content: start;
 }
 .card p {
-  color: #4b4f66;
+  color: var(--ink-2);
   font-size: 0.93rem;
 }
 .card .tags {
@@ -729,7 +730,7 @@ legend {
   gap: 12px;
 }
 .checks li {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px 16px 14px 44px;
@@ -760,7 +761,7 @@ legend {
   margin-bottom: 18px;
 }
 .faq-item {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -780,7 +781,7 @@ legend {
 }
 .faq-item p {
   padding: 0 18px 16px;
-  color: #4b4f66;
+  color: var(--ink-2);
 }
 .cta {
   background: var(--navy);
@@ -842,7 +843,7 @@ legend {
   min-height: 100vh;
 }
 .side {
-  background: #fff;
+  background: var(--card);
   border-right: 1px solid var(--line);
   padding: 22px 16px;
   display: flex;
@@ -869,7 +870,7 @@ legend {
   gap: 10px;
   padding: 9px 12px;
   border-radius: 10px;
-  color: #3a3d52;
+  color: var(--ink-2);
   font-weight: 500;
   font-size: 0.92rem;
 }
@@ -938,7 +939,7 @@ legend {
   margin-top: 4px;
 }
 .panel {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 20px;
@@ -961,7 +962,7 @@ legend {
   gap: 16px;
 }
 .stat {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 16px 18px;
@@ -1051,7 +1052,7 @@ legend {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0 12px;
@@ -1069,7 +1070,7 @@ legend {
   gap: 18px;
 }
 .group-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 20px;
@@ -1365,7 +1366,7 @@ legend {
   color: var(--muted);
 }
 .btn-danger {
-  background: #fff;
+  background: var(--card);
   border-color: #f1c4c2;
   color: #b3342f;
 }
@@ -1418,7 +1419,7 @@ legend {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 8px 8px 8px 14px;
-  background: #fff;
+  background: var(--card);
 }
 .course-code {
   font-weight: 700;
@@ -1600,7 +1601,7 @@ legend {
 }
 .admin-stat b {
   font-size: 1.8rem;
-  color: var(--navy);
+  color: var(--ink);
   line-height: 1.1;
 }
 .admin-stat span {
@@ -1740,7 +1741,7 @@ legend {
 }
 .avatar-img {
   object-fit: cover;
-  background: #fff;
+  background: var(--card);
   display: inline-block;
 }
 .pic-edit {
@@ -1748,8 +1749,11 @@ legend {
   gap: 8px;
   justify-items: center;
   align-content: start;
-  width: 110px;
+  width: 130px;
   flex: none;
+}
+.pic-edit .btn {
+  white-space: nowrap;
 }
 .pic-edit .error {
   text-align: center;
@@ -1787,4 +1791,77 @@ a.side-me:hover {
 }
 a.side-me.active {
   background: var(--violet-50);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --violet: #9a8cff;
+  --violet-d: #b4a9ff;
+  --violet-50: #262347;
+  --violet-100: #3a3566;
+  --navy: #2d3173;
+  --ink: #e9eaf5;
+  --ink-2: #c4c7dc;
+  --muted: #9ba1b9;
+  --line: #2d3048;
+  --bg: #0f1120;
+  --card: #181b2f;
+  --amber-50: #3a2d10;
+  --green: #4cc38a;
+  --green-50: #12301f;
+  --rose: #ff8a85;
+  --rose-50: #3a1c1c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  background: #3d43a0;
+}
+:root[data-theme='dark'] .btn-danger {
+  border-color: #6b2d2b;
+  color: #ff9a95;
+}
+:root[data-theme='dark'] .tag-amber {
+  color: #f2c260;
+}
+:root[data-theme='dark'] .tag-gray {
+  background: #262a40;
+}
+:root[data-theme='dark'] input:disabled {
+  background: #20243a;
+}
+:root[data-theme='dark'] .pnav {
+  background: rgba(15, 17, 32, 0.88);
+}
+:root[data-theme='dark'] .band-tint {
+  background: #151833;
+}
+:root[data-theme='dark'] .bubble {
+  background: #232741;
+}
+:root[data-theme='dark'] .dropzone,
+:root[data-theme='dark'] .detail-row td {
+  background: #1c2038;
+}
+:root[data-theme='dark'] .error {
+  color: #ff9a95;
+}
+:root[data-theme='dark'] .notice {
+  border-color: #5a4616;
+}
+:root[data-theme='dark'] .avatar {
+  filter: brightness(0.92);
+}
+:root[data-theme='dark'] .avail-c.on {
+  background: var(--violet-100);
+}
+:root[data-theme='dark'] .logo-mark {
+  filter: none;
+}
+.auth-theme {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
