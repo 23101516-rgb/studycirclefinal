@@ -1764,13 +1764,8 @@ legend {
   align-items: center;
   gap: 8px;
 }
-.logout-row {
-  display: flex;
-  justify-content: flex-end;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-}
-.logout-row .btn {
+.logout-btn {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;

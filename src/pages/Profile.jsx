@@ -345,11 +345,9 @@ export default function Profile() {
               <Check size={14} /> Saved. Head to “Find groups” to see your matches.
             </span>
           )}
-        </div>
-        <div className="logout-row">
           <button
             type="button"
-            className="btn btn-danger"
+            className="btn btn-danger logout-btn"
             onClick={() => {
               dispatch({ type: 'logout' })
               nav('/')
